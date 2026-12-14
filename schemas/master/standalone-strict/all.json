@@ -778,6 +778,18 @@
       "$ref": "_definitions.json#/definitions/v1alpha1SourceIntegrityGitPolicyRepo"
     },
     {
+      "$ref": "_definitions.json#/definitions/v1alpha1SourceIntegrityHelm"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/v1alpha1SourceIntegrityHelmPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/v1alpha1SourceIntegrityHelmPolicyProvenance"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/v1alpha1SourceIntegrityHelmPolicyRepo"
+    },
+    {
       "$ref": "_definitions.json#/definitions/v1alpha1SuccessfulHydrateOperation"
     },
     {

@@ -402,6 +402,7 @@
             },
             "sourceIntegrity": {
               "type": "object",
+              "title": "+kubebuilder:validation:XValidation:rule=\"has(self.git) || has(self.helm)\",message=\"sourceIntegrity must specify at least one of git or helm\"",
               "properties": {
                 "git": {
                   "type": "object",
@@ -436,6 +437,49 @@
                               "properties": {
                                 "url": {
                                   "description": "URL specifier, glob.",
+                                  "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "helm": {
+                  "description": "SourceIntegrityHelm holds policies for Helm chart provenance verification.",
+                  "type": "object",
+                  "properties": {
+                    "policies": {
+                      "type": "array",
+                      "items": {
+                        "description": "SourceIntegrityHelmPolicy applies Provenance to Helm repositories matching Repos.",
+                        "type": "object",
+                        "properties": {
+                          "provenance": {
+                            "description": "SourceIntegrityHelmPolicyProvenance requires the chart's .prov file to be signed by one of Keys\nand to carry the chart's digest. An empty Keys list rejects every chart.",
+                            "type": "object",
+                            "properties": {
+                              "keys": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "repos": {
+                            "type": "array",
+                            "items": {
+                              "description": "SourceIntegrityHelmPolicyRepo is a glob matched against the Helm repoURL; a leading ! excludes.",
+                              "type": "object",
+                              "properties": {
+                                "url": {
                                   "type": "string"
                                 }
                               },

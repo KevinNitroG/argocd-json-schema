@@ -1,0 +1,14 @@
+{
+  "description": "SourceIntegrityHelmPolicyProvenance requires the chart's .prov file to be signed by one of Keys\nand to carry the chart's digest. An empty Keys list rejects every chart.",
+  "type": "object",
+  "properties": {
+    "keys": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

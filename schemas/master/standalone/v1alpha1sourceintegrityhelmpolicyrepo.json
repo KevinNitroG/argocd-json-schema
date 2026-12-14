@@ -1,0 +1,10 @@
+{
+  "description": "SourceIntegrityHelmPolicyRepo is a glob matched against the Helm repoURL; a leading ! excludes.",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": "string"
+    }
+  },
+  "$schema": "http://json-schema.org/schema#"
+}
